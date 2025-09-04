@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>Dashboard</h1>
+<p>Welcome, <span th:text="${username}"></span>!</p>
+
+<div sec:authorize="hasRole('ADMIN')">
+    <h2>Admin Controls</h2>
+    <p>Only visible to admins.</p>
+</div>
+
+<div sec:authorize="hasAnyRole('USER', 'ADMIN')">
+    <h2>User Controls</h2>
+</div>
+
+<!-- Försöker fixa en lista som appendar in alla todo-listor från databasen-->
+
+<div id="lists-container">
+    <h2>Todo-Lists</h2>
+    <p th:if="${message}" th:text="${message}"></p>
+    <div th:each="list : ${lists}"> <!-- Clickable later.. redirect to the specific todolist.-->
+        <h3 th:text="${list.title}" id="list-title"></h3>
+        <p th:text="${list.description}"></p>
+    </div>
+</div>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout here</button>
+</form>
+
+<script>
+    let listTitle = document.querySelector("#id");
+
+    listTitle.addEventListener("click", () => {
+    alert("Button clicked");
+    }
+</script>
+</body>
+</html>

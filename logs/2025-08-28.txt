@@ -1,0 +1,16 @@
+Klar med att appenda listor på ett simpelt sätt in i
+thymeleaf template (dashboard)
+
+Skapat TodoList entiteten och kopplat det med User
+
+tills nästa gång ->
+
+* Todos i varje TodoList
+
+* Göra TodoList i dashboard bättre (clickable och UX design)
+
+* Security Config justera endpoints
+
+Mer specifikt: allt ska vara låst till admin,
+och USERS har viss tillgång medans alla andra kan bara komma åt login.html
+och register.html.
