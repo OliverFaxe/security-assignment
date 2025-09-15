@@ -1,5 +1,6 @@
 package com.example.demo.controllers;
 
+import com.example.demo.entities.TodoList;
 import com.example.demo.repositories.ListRepository;
 import com.example.demo.repositories.UserRepository;
 import org.springframework.stereotype.Controller;
@@ -23,18 +24,19 @@ public class UserController {
 
     @GetMapping("/dashboard")
     public String dashboard(Model model, Principal principal) {
-
         String username = principal.getName();
+        var user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-        var user = userRepository.findByUsername(username).orElseThrow(() -> new RuntimeException("User not found"));
+        var lists = listRepository.findByUser(user);
 
-        if (user.getLists().isEmpty()) {
+        if (lists.isEmpty()) {
             model.addAttribute("message", "You have no current lists.");
         }
 
-        // Skickar till html template
         model.addAttribute("username", username);
         model.addAttribute("lists", user.getLists());
+        model.addAttribute("list", new TodoList());
 
         return "dashboard";
     }

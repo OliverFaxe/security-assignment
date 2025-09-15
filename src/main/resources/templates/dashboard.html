@@ -15,31 +15,49 @@
     <p>Only visible to admins.</p>
 </div>
 
-<div sec:authorize="hasAnyRole('USER', 'ADMIN')">
+<div sec:authorize="hasAnyRole('USER', 'ADMIN')" class="container">
     <h2>User Controls</h2>
-</div>
 
-<!-- Försöker fixa en lista som appendar in alla todo-listor från databasen-->
+    <!-- Container för alla listor skapade av user från databasen -->
 
-<div id="lists-container">
-    <h2>Todo-Lists</h2>
-    <p th:if="${message}" th:text="${message}"></p>
-    <div th:each="list : ${lists}"> <!-- Clickable later.. redirect to the specific todolist.-->
-        <h3 th:text="${list.title}" id="list-title"></h3>
-        <p th:text="${list.description}"></p>
+    <div id="list-container">
+        <h3>Todo-Lists</h3>
+        <p th:if="${message}" th:text="${message}"></p>
+        <div th:each="list : ${lists}"> <!-- Clickable later.. redirect to the specific todolist.-->
+            <a th:href="@{/lists/{id}(id=${list.id})}">
+                <h4 th:text="${list.title}" id="list-title"></h4>
+            </a>
+            <p th:text="${list.description}"></p>
+            <form th:action="@{/lists/{id}/delete(id=${list.id})}" method="post"> <!-- HTML FORMS support get and post even though its delete-->
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit">🗑 Delete List</button>
+            </form>
+        </div>
     </div>
+
+    <div id="list-creator">
+        <h3>Create new Todo-List</h3>
+        <form th:action="@{/lists/create}" th:object="${list}" method="post">
+            <!-- aktivera csrf skydd för post metod i formulär -->
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+            <label>Title:</label>
+            <input type="text" th:field="*{title}" required>
+
+            <label>Description:</label>
+            <input type="text" th:field="*{description}">
+
+            <button type="submit">Create List</button>
+        </form>
+    </div>
+
 </div>
+
+<!-- Log user out -->
 
 <form th:action="@{/logout}" method="post">
-    <button type="submit">Logout here</button>
+    <button type="submit">Logout</button>
 </form>
 
-<script>
-    let listTitle = document.querySelector("#id");
-
-    listTitle.addEventListener("click", () => {
-    alert("Button clicked");
-    }
-</script>
 </body>
 </html>

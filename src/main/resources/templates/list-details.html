@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${list.title}">Todo List Details</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<h1 th:text="${list.title}" class="todoList-title"></h1>
+<h2 th:text="${list.description}" class="todoList-description"></h2>
+<p> Created at:
+    <span th:text="${#temporals.format(list.createdAt, 'yyyy-MM-dd')}"></span>
+</p>
+
+
+<!-- Todo items -->
+<ul class="todoList">
+    <li th:each="todoItem : ${todoItems}" class="todoItem-card">
+        <h3 th:text="${todoItem.name}" class="todoItem-title"></h3>
+        <p th:text="${todoItem.description}" class="todoItem-description"></p>
+        <p>
+            <strong>Due:</strong> <span th:text="${todoItem.dueDate}"></span>
+        </p>
+        <p>
+            <strong>Status:</strong>
+            <span th:text="${todoItem.done ? '✅ Done' : '❌ Not Done'}"></span>
+        </p>
+        <form th:if="${!todoItem.done}"
+              th:action="@{/items/{id}/complete(id=${todoItem.id})}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <button type="submit">✅ Mark as done</button>
+        </form>
+
+        <form th:if="${todoItem.done}"
+              th:action="@{/items/{id}/delete(id=${todoItem.id})}" method="post"> <!-- HTML FORMS support get and post even though its delete-->
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <button type="submit">🗑 Delete</button>
+        </form>
+    </li>
+</ul>
+
+<div id="todo-creator">
+    <h3>Create a new todo</h3>
+    <form th:action="@{/items/create/{listId}(listId=${list.id})}"
+          th:object="${todoItem}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="text" th:field="*{name}" placeholder="Title" required>
+        <input type="text" th:field="*{description}" placeholder="Description">
+        <p>Due date:</p>
+        <input type="date" th:field="*{dueDate}">
+        <button type="submit">Add Todo</button>
+    </form>
+</div>
+
+<a th:href="@{/dashboard}">Back to dashboard</a>
+
+</body>
+</html>

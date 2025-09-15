@@ -1,3 +1,4 @@
+/* General body and layout */
 body {
     font-family: Arial, sans-serif;
     background: #f3f3f3;
@@ -8,6 +9,7 @@ body {
     gap: 10px;
 }
 
+/* login, register and other forms */
 form {
     background: white;
     padding: 20px;
@@ -21,9 +23,81 @@ input, button {
     padding: 8px;
 }
 
-div {
+/* dashboard */
+
+.container {
     margin: 10px;
     padding: 8px;
     background-color: white;
     border-radius: 8px;
+}
+
+#list-container {
+    margin: 4px;
+    padding: 2px;
+    background-color: #f3f3f3;
+    border-radius: 8px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* list-details */
+
+/* TodoList container */
+.todoList {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* TodoItem card styling */
+.todoItem-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* TodoItem titles */
+.todoItem-title {
+    margin: 0 0 5px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* TodoItem descriptions */
+.todoItem-description {
+    margin: 5px 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Paragraphs inside TodoItem cards */
+.todoItem-card p {
+    margin: 3px 0;
+    font-size: 14px;
+}
+
+/* TodoList title and description */
+.todoList-title {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.todoList-description {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #555;
 }

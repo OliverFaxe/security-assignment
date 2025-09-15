@@ -5,12 +5,12 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "lists")
+@Table(name = "todo_list")
 public class TodoList {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "list_id")
+    @Column(name = "todo_list_id")
     private Integer id;
 
     @ManyToOne
@@ -26,6 +26,11 @@ public class TodoList {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    @PrePersist
+    protected void onCreate() {
+        this.createdAt = LocalDateTime.now();
+    }
+
 
     public Integer getId() {
         return id;
@@ -39,7 +44,7 @@ public class TodoList {
         return description;
     }
 
-    public void setDescription(String desc) {
+    public void setDescription(String description) {
         this.description = description;
     }
 
