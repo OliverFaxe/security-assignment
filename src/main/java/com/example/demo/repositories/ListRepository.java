@@ -14,6 +14,8 @@ public interface ListRepository extends JpaRepository<TodoList, Integer> {
     // Fetch all lists belonging to a specific user
     List<TodoList> findByUser(User user);
 
-    Optional<TodoList> findByTitle(String title); // keep this if you need it
+    Optional<TodoList> findByIdAndUser(Integer id, User user);
+
+    Optional<TodoList> findByTitle(String title); // keep if needed
 }
 

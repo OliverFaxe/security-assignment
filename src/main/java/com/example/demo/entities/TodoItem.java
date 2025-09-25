@@ -1,6 +1,8 @@
 package com.example.demo.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
+
 import java.time.LocalDate;
 
 @Entity
@@ -20,9 +22,11 @@ public class TodoItem {
     private TodoList todoList;
 
     @Column(name = "name")
+    @Size(min = 1, max = 100, message = "Todo-name between 1-100 characters")
     private String name;
 
     @Column(name = "description")
+    @Size(max = 200, message = "Description can't have more than 200 characters")
     private String description;
 
     @Column(name = "due_date")
@@ -31,7 +35,7 @@ public class TodoItem {
     @PrePersist
     public void setDefaultDueDate() { // Körs ifall dueDate inte sätts manuellt
         if (this.dueDate == null) {
-            this.dueDate = LocalDate.now().plusWeeks(2);
+            this.dueDate = LocalDate.now().plusWeeks(1);
         }
     }
 

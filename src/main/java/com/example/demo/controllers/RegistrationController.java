@@ -2,6 +2,7 @@ package com.example.demo.controllers;
 
 import com.example.demo.entities.User;
 import com.example.demo.repositories.UserRepository;
+import jakarta.validation.Valid;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -30,26 +31,22 @@ public class RegistrationController {
     }
 
     @PostMapping("/register")
-    public String registerUser(@ModelAttribute("user") User user,
-                               BindingResult bindingResult // för att checka validation errors i User annotations
-                            ){
+    public String registerUser(
+            @Valid @ModelAttribute("user") User user,
+            BindingResult bindingResult) {
 
         if (bindingResult.hasErrors()) {
-            return "register";
+            return "register";  // will show field errors in form
         }
-
-        System.out.println("Validation passed!");
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setRole("USER");
         user.setCreatedAt(LocalDateTime.now());
 
-
-        System.out.println("Saving user: " + user.getUsername());
-
         userRepository.save(user);
 
         return "redirect:/login?registered";
     }
+
 
 }

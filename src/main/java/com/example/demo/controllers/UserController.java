@@ -1,6 +1,7 @@
 package com.example.demo.controllers;
 
 import com.example.demo.entities.TodoList;
+import com.example.demo.exceptions.UserNotFoundException;
 import com.example.demo.repositories.ListRepository;
 import com.example.demo.repositories.UserRepository;
 import org.springframework.stereotype.Controller;
@@ -26,7 +27,7 @@ public class UserController {
     public String dashboard(Model model, Principal principal) {
         String username = principal.getName();
         var user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(UserNotFoundException::new);
 
         var lists = listRepository.findByUser(user);
 
@@ -40,6 +41,11 @@ public class UserController {
 
         return "dashboard";
     }
+
+    @GetMapping("/forbidden-test")
+    public String forbiddenTest() throws Exception {
+        throw new java.nio.file.AccessDeniedException("Test forbidden page");
+    } // för att se så 403 template fungerar
 
 
 

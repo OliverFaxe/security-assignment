@@ -1,5 +1,6 @@
 package com.example.demo.security;
 
+import com.example.demo.handlers.CustomLogoutSuccessHandler;
 import org.springframework.boot.autoconfigure.graphql.GraphQlProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,6 +16,12 @@ import static org.springframework.security.config.Customizer.withDefaults;
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
+    private final CustomLogoutSuccessHandler customLogoutSuccessHandler;
+
+    public SecurityConfig(CustomLogoutSuccessHandler customLogoutSuccessHandler) {
+        this.customLogoutSuccessHandler = customLogoutSuccessHandler;
+    }
 
     @Bean
     public PasswordEncoder passwordEncoder(){
@@ -36,7 +43,9 @@ public class SecurityConfig {
                         .permitAll()
                 )
 
-                .logout(logout -> logout.permitAll());
+                .logout(logout -> logout
+                        .logoutSuccessHandler(customLogoutSuccessHandler)
+                );
         return http.build();
     }
 

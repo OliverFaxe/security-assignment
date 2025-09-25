@@ -28,7 +28,7 @@
                 <h4 th:text="${list.title}" id="list-title"></h4>
             </a>
             <p th:text="${list.description}"></p>
-            <form th:action="@{/lists/{id}/delete(id=${list.id})}" method="post"> <!-- HTML FORMS support get and post even though its delete-->
+            <form th:action="@{/lists/{listId}/delete(listId=${list.id})}" method="post"> <!-- HTML FORMS support get and post even though its delete-->
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
                 <button type="submit">🗑 Delete List</button>
             </form>
@@ -43,9 +43,17 @@
 
             <label>Title:</label>
             <input type="text" th:field="*{title}" required>
+            <div th:if="${#fields.hasErrors('title')}"
+                 th:errors="*{title}"
+                 style="color: red;"></div>
+
 
             <label>Description:</label>
             <input type="text" th:field="*{description}">
+            <div th:if="${#fields.hasErrors('description')}"
+                 th:errors="*{description}"
+                 style="color: red;"></div>
+
 
             <button type="submit">Create List</button>
         </form>
@@ -56,6 +64,7 @@
 <!-- Log user out -->
 
 <form th:action="@{/logout}" method="post">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
     <button type="submit">Logout</button>
 </form>
 

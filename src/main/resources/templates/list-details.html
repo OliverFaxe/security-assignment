@@ -43,9 +43,20 @@
     <h3>Create a new todo</h3>
     <form th:action="@{/items/create/{listId}(listId=${list.id})}"
           th:object="${todoItem}" method="post">
+        <!--
         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
-        <input type="text" th:field="*{name}" placeholder="Title" required>
+            Thymeleaf + Spring sec injiceras csrf auto i alla form med method post.
+        -->
+        <input type="text" th:field="*{name}" placeholder="Name" required>
+        <div th:if="${#fields.hasErrors('name')}"
+             th:errors="*{name}"
+             style="color: red;"></div>
+
         <input type="text" th:field="*{description}" placeholder="Description">
+        <div th:if="${#fields.hasErrors('description')}"
+             th:errors="*{description}"
+             style="color: red;"></div>
+
         <p>Due date:</p>
         <input type="date" th:field="*{dueDate}">
         <button type="submit">Add Todo</button>

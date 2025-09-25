@@ -1,6 +1,7 @@
 package com.example.demo.entities;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import jakarta.persistence.*;
@@ -32,6 +33,10 @@ public class User {
 
     @Column(name = "password")
     @Size(min = 6, max = 100, message = "Password must be between 6 and 100 characters")
+    @Pattern(
+            regexp = "^(?=.*[A-Z])(?=.*\\d).+$",
+            message = "Password must contain at least one uppercase letter and one number"
+    )
     private String password;
 
     @Column(name ="created_at")
