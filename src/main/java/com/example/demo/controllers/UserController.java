@@ -39,6 +39,11 @@ public class UserController {
         model.addAttribute("lists", user.getLists());
         model.addAttribute("list", new TodoList());
 
+        // Only fetch all users if current user is admin
+        if ("ADMIN".equals(user.getRole())) {
+            model.addAttribute("users", userRepository.findAll());
+        }
+
         return "dashboard";
     }
 

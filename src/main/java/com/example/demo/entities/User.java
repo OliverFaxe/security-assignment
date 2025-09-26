@@ -40,7 +40,7 @@ public class User {
     private String password;
 
     @Column(name ="created_at")
-    private LocalDateTime createdAt;
+    private LocalDateTime createdAt = LocalDateTime.now();
 
 
     private String role;
